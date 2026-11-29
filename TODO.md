@@ -702,7 +702,7 @@ Nota: `scripts/migrate.ts --check` ainda chama `getDb()` e pode executar bootstr
 - [x] Pacote `schema/operational-rls/alt0810c37-authorized-readonly-audit.sql`: auditoria **somente de metadados** em transação READ ONLY; ainda **NÃO executada em Neon**.
 - [x] Guarda offline `lib/db/alt0810c37-audit-boundary.ts` + `tests/alt0810c37-readonly-audit.test.ts` + `scripts/alt0810c37-audit-safety-check.ts`: recusa DDL/DML/COMMIT e impede execução operacional automática.
 - [x] Steps C.37 incluídos em build offline e PostgreSQL16 descartável; documentação de autorização, privacidade, escopo e rollback atualizada.
-- [ ] **Fase 1: validar CI 6/6 no SHA exato e step cross-cluster C.37, corrigir somente falhas do runner.**
+- [x] **Fase 1: CI 6/6 e step cross-cluster C.37 aprovados no candidato `fa62c03fb5ed0b1c78ae489aac8093088304cc23`.** Evidência: [run 43637585364](https://github.com/OARANHA/vigiaplus/actions/runs/43637585364), evento push (vínculo SHA registrado no histórico vigiaelus), seis jobs e steps 10 (build) e 28 (PG16) reconfirmados em 2026-11-29. Certificação restrita ao candidato anterior e ambiente descartável; novo HEAD requer CI próprio. Fase 2 e produção permanecem NO-GO.
 - [ ] **Fase 2: autorização explícita para auditoria real catalog-only**, identificando projeto/branch/database de destino, schema, role read-only, janela e destino privado das evidências. Nenhuma conexão real antes da autorização.
 - [ ] Backup real/retenção, proteção de dados, PITR ou restore em ambiente isolado não são cobertos por autorização catalog-only; exigir aprovação independente e plano de operação.
 - [ ] PR #36 continua DRAFT, sem merge/deploy/DDL/Neon; produção NO-GO até revisão real dos predicados e recuperação auditada.
