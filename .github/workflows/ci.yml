@@ -6,7 +6,9 @@ on:
       - main
       - feat/todo-alt08-notify-supervisor-20261111
   pull_request:
-    branches: [main]
+    branches:
+      - main
+      - feat/todo-alt07-tenant-timezone-sla-20261111
 
 jobs:
   build:
