@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'fix/owner-commercial-atomic-20261110']
   pull_request:
-    branches: [main]
+    branches: [main, 'fix/owner-contract-security-audit-20261110']
 
 jobs:
   build:
