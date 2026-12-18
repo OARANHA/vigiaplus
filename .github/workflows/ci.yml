@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'feat/todo-p0-password-recovery-20261110']
   pull_request:
-    branches: [main]
+    branches: [main, 'feat/todo-p0-client-invitations-20261110']
 
 jobs:
   build:
