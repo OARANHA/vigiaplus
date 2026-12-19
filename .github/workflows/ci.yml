@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feat/todo-alt08-notify-supervisor-20261111
+      - fix/rls-preflight-reconcile-20261218
   pull_request:
     branches:
       - main
