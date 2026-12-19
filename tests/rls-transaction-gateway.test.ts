@@ -56,3 +56,8 @@ test('preflight impede SELECT irrestrito quando policy contém USING true', asyn
     tables, policies, connectionDriver: 'transactional',
   }).some((issue) => issue.includes('Política permissiva')));
 });
+
+// Regression: a different database name must never pass the tenant gateway.
+test('recusa banco diferente mesmo com role restrita', () => {
+  assert.throws(() => tenantConnectionConfig({ DATABASE_URL: main, TENANT_DATABASE_URL: tenant.replace('/vigiaplus', '/other') }), /destino/);
+});
