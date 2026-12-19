@@ -24,8 +24,14 @@ export function tenantConnectionConfig(env: Record<string, string | undefined>):
   if (!['postgres:', 'postgresql:'].includes(runtime.protocol)) {
     throw new Error('RLS NO-GO: TENANT_DATABASE_URL precisa ser PostgreSQL');
   }
-  if (runtime.hostname === owner.hostname && runtime.pathname === owner.pathname &&
-      runtime.port === owner.port && runtime.username === owner.username) {
+  if (!['postgres:', 'postgresql:'].includes(owner.protocol)) {
+    throw new Error('RLS NO-GO: DATABASE_URL precisa ser PostgreSQL');
+  }
+  if (runtime.hostname !== owner.hostname || runtime.pathname !== owner.pathname ||
+      (runtime.port || '5432') !== (owner.port || '5432')) {
+    throw new Error('RLS NO-GO: destino PostgreSQL deve coincidir com DATABASE_URL');
+  }
+  if (runtime.username === owner.username) {
     throw new Error('RLS NO-GO: a role do executor deve diferir da conta de migração/legado');
   }
   if (typeof WebSocket === 'undefined') {
