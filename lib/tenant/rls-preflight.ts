@@ -5,7 +5,7 @@
  */
 export const TENANT_RLS_TABLES = [
   'tenants', 'memberships', 'tenant_features', 'reputation_targets',
-  'incidents', 'incident_actions', 'projects', 'subscriptions', 'invoices',
+  'incidents', 'incident_actions', 'projects', 'mentions', 'subscriptions', 'invoices',
   'payment_events', 'notification_channels', 'alert_rules',
   'notification_deliveries', 'llm_usage', 'mcp_tokens', 'invitations', 'audit_events',
 ] as const;
